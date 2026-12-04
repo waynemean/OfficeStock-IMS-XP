@@ -9,6 +9,9 @@ using InventoryManager.Services;
 
 namespace InventoryManager.UI
 {
+    /// <summary>XP/.NET 4.0 兼容的导航委托，避免 EventHandler&lt;string&gt; 的 TEventArgs 约束问题。</summary>
+    public delegate void NavigateEventHandler(object sender, string target);
+
     /// <summary>
     /// 主页数据视图：KPI 卡片、部门领用趋势图、快捷入口宫格、公告与新手引导。
     /// </summary>
@@ -26,7 +29,7 @@ namespace InventoryManager.UI
             { "products", "products" }, { "departments", "departments" }, { "people", "people" }, { "suppliers", "suppliers" }, { "menu", "menu" }
         };
 
-        public event EventHandler<string> Navigate;
+        public event NavigateEventHandler Navigate;
 
         public DashboardForm()
         {
