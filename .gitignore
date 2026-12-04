@@ -114,6 +114,7 @@ deps/build.rsp
 deps/logic.rsp
 deps/uittest.rsp
 deps/migration.rsp
+deps/xpcompat.rsp
 inventory.db
 officestock.db
 logs/
