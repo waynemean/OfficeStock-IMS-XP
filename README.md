@@ -73,7 +73,7 @@ python .\scripts\make_icon.py
 - `测试数据/`：商品档案 Excel 测试数据
 - `deps/packages/`：NuGet 依赖缓存
 - `dist/InventoryManager/`：免安装运行目录
-- `dist/办公用品库存管理系统-OfficeStock-IMS-WindowsXP.zip`：最终交付包
+- `dist/办公用品库存管理系统-OfficeStock-IMS-WindowsXP.zip`：最终交付包（GBK 编码 ZIP，兼容 XP 内置解压向导）
 
 ## 数据文件与升级
 

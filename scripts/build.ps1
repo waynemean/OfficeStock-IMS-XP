@@ -74,8 +74,20 @@ foreach ($name in @('officestock.db', 'config', 'logs', 'exports', 'backups')) {
 }
 
 $zip = Join-Path $root ('dist\' + $zipName)
-if (Test-Path $zip) { Remove-Item $zip -Force }
-Compress-Archive -Path (Join-Path $outDir '*') -DestinationPath $zip -CompressionLevel Optimal
+if (Test-Path $zip) { [IO.File]::Delete($zip) }
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$gbk = [Text.Encoding]::GetEncoding(936)
+$stream = [IO.File]::Open($zip, [IO.FileMode]::CreateNew)
+try {
+    $archive = New-Object IO.Compression.ZipArchive($stream, [IO.Compression.ZipArchiveMode]::Create, $false, $gbk)
+    try {
+        Get-ChildItem -LiteralPath $outDir -Recurse -File | ForEach-Object {
+            $relative = $_.FullName.Substring($outDir.Length + 1)
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $relative, [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        }
+    } finally { $archive.Dispose() }
+} finally { $stream.Dispose() }
 
 Write-Host ('BUILD OK: ' + $finalExe)
 Write-Host ('PACKAGE: ' + $zip)
