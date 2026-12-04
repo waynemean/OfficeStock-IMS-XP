@@ -1,7 +1,9 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $outDir = Join-Path $root 'dist\InventoryManager'
-$csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$csc32 = 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe'
+$csc64 = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$csc = if (Test-Path $csc32) { $csc32 } else { $csc64 }
 $fw = Split-Path -Parent $csc
 
 $names = @('System.dll','System.Core.dll','System.Data.dll','System.Xml.dll',

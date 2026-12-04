@@ -43,7 +43,7 @@ namespace InventoryManager.UI
             this.lblTitle.Location = new System.Drawing.Point(36, 22);
             this.lblTitle.Size = new System.Drawing.Size(300, 40);
 
-            this.lblSubtitle.Text = "Windows 7 及以上 · 单机版";
+            this.lblSubtitle.Text = "Windows XP SP3 及以上 · 单机版";
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(200, 220, 240);
             this.lblSubtitle.Font = new System.Drawing.Font("微软雅黑", 10F);
             this.lblSubtitle.Location = new System.Drawing.Point(38, 66);

@@ -1,6 +1,6 @@
-# 办公用品库存管理系统（Windows 7 兼容单机版）
+# 办公用品库存管理系统（Windows XP SP3 兼容单机版）
 
-基于 C# WinForms + SQLite 开发的单机办公用品库存管理软件，面向企事业单位的行政/后勤部门，管理办公用品的采购入库、部门领用、库存盘点与应付账款，**不涉及销售**。免安装、双击即用，适配 Windows 7 SP1 及以上系统。
+基于 C# WinForms + SQLite 开发的单机办公用品库存管理软件，面向企事业单位的行政/后勤部门，管理办公用品的采购入库、部门领用、库存盘点与应付账款，**不涉及销售**。免安装、双击即用，适配 Windows XP SP3 及以上系统，原版功能完整保留。
 
 ## 功能
 
@@ -24,13 +24,13 @@
 
 ## 系统要求
 
-- Windows 7 SP1 / 8 / 10 / 11（x86 或 x64）
-- .NET Framework 4.5 及以上（Win7 SP1 可安装 4.8）
+- Windows XP SP3 / 7 / 8 / 10 / 11（x86 或 x64）
+- .NET Framework 4.0 及以上（XP SP3 安装 4.0 即可；高版本系统可安装更高版本）
 - 无需安装 Office，Excel 读写由内置 NPOI 组件完成
 
 ## 运行
 
-解压 `dist/办公用品库存管理系统-OfficeStock-IMS.zip`，双击 `办公用品库存管理系统.exe`。
+解压 `dist/办公用品库存管理系统-OfficeStock-IMS-WindowsXP.zip`，双击 `办公用品库存管理系统.exe`。
 
 默认账号：`admin`，初始密码：`admin123`，首次登录后必须修改密码。
 
@@ -53,7 +53,7 @@ python .\scripts\make_icon.py
 .\tests\SmokeTest.ps1
 ```
 
-构建使用系统自带的 `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`，不依赖 Visual Studio、MSBuild 或 dotnet SDK。
+构建使用系统自带的 C# 编译器（优先 32 位 `C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe`，否则使用 64 位目录），不依赖 Visual Studio、MSBuild 或 dotnet SDK。建议在现代 Windows 上构建后把 `dist/InventoryManager/` 整个目录复制到 XP 运行；XP 本机只需安装 .NET Framework 4.0。
 
 ## 目录说明
 
@@ -64,7 +64,7 @@ python .\scripts\make_icon.py
 - `测试数据/`：商品档案 Excel 测试数据
 - `deps/packages/`：NuGet 依赖缓存
 - `dist/InventoryManager/`：免安装运行目录
-- `dist/办公用品库存管理系统-OfficeStock-IMS.zip`：最终交付包
+- `dist/办公用品库存管理系统-OfficeStock-IMS-WindowsXP.zip`：最终交付包
 
 ## 数据文件与升级
 
@@ -83,4 +83,4 @@ python .\scripts\make_icon.py
 - 数据库迁移采用幂等版本表，只新增表和字段，不重建旧表、不改动用户密码哈希和盐值
 - 所有 SQL 使用参数化查询；密码使用 PBKDF2（10000 次迭代）加盐存储，不保存明文
 - 查询结果限制返回行数，避免界面卡顿
-- 界面使用 WinForms 原生控件 + 自研主题管理器，字体为微软雅黑
+- 界面使用 WinForms 原生控件 + 自研主题管理器，字体为微软雅黑（XP 未安装该字体时自动回退到系统默认字体，不影响功能）

@@ -3,23 +3,25 @@ $root = Split-Path -Parent $PSScriptRoot
 $src = Join-Path $root 'src\InventoryManager'
 $pkgDir = Join-Path $root 'deps\packages'
 $outDir = Join-Path $root 'dist\InventoryManager'
-$csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$csc32 = 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe'
+$csc64 = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$csc = if (Test-Path $csc32) { $csc32 } else { $csc64 }
 $exeName = ([char]0x529E).ToString() + ([char]0x516C).ToString() + ([char]0x7528).ToString() + ([char]0x54C1).ToString() + ([char]0x5E93).ToString() + ([char]0x5B58).ToString() + ([char]0x7BA1).ToString() + ([char]0x7406).ToString() + ([char]0x7CFB).ToString() + ([char]0x7EDF).ToString()
-$zipName = ([char]0x529E).ToString() + ([char]0x516C).ToString() + ([char]0x7528).ToString() + ([char]0x54C1).ToString() + ([char]0x5E93).ToString() + ([char]0x5B58).ToString() + ([char]0x7BA1).ToString() + ([char]0x7406).ToString() + ([char]0x7CFB).ToString() + ([char]0x7EDF).ToString() + '-OfficeStock-IMS.zip'
+$zipName = ([char]0x529E).ToString() + ([char]0x516C).ToString() + ([char]0x7528).ToString() + ([char]0x54C1).ToString() + ([char]0x5E93).ToString() + ([char]0x5B58).ToString() + ([char]0x7BA1).ToString() + ([char]0x7406).ToString() + ([char]0x7CFB).ToString() + ([char]0x7EDF).ToString() + '-OfficeStock-IMS-WindowsXP.zip'
 
 if (-not (Test-Path $csc)) { throw 'C# compiler not found: ' + $csc }
 & (Join-Path $PSScriptRoot 'download-deps.ps1') | Out-Null
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
 $dlls = @(
-    @{ Src = (Join-Path $pkgDir 'sqlite-stub\lib\net40\System.Data.SQLite.dll'); Dst = 'System.Data.SQLite.dll' },
-    @{ Src = (Join-Path $pkgDir 'sqlite-stub\build\net40\x86\SQLite.Interop.dll'); Dst = 'x86\SQLite.Interop.dll' },
-    @{ Src = (Join-Path $pkgDir 'sqlite-stub\build\net40\x64\SQLite.Interop.dll'); Dst = 'x64\SQLite.Interop.dll' },
-    @{ Src = (Join-Path $pkgDir 'npoi256\lib\net45\NPOI.dll'); Dst = 'NPOI.dll' },
-    @{ Src = (Join-Path $pkgDir 'npoi256\lib\net45\NPOI.OOXML.dll'); Dst = 'NPOI.OOXML.dll' },
-    @{ Src = (Join-Path $pkgDir 'npoi256\lib\net45\NPOI.OpenXml4Net.dll'); Dst = 'NPOI.OpenXml4Net.dll' },
-    @{ Src = (Join-Path $pkgDir 'npoi256\lib\net45\NPOI.OpenXmlFormats.dll'); Dst = 'NPOI.OpenXmlFormats.dll' },
-    @{ Src = (Join-Path $pkgDir 'sharpziplib-133\lib\net45\ICSharpCode.SharpZipLib.dll'); Dst = 'ICSharpCode.SharpZipLib.dll' },
+    @{ Src = (Join-Path $pkgDir 'sqlite0981\lib\net40\System.Data.SQLite.dll'); Dst = 'System.Data.SQLite.dll' },
+    @{ Src = (Join-Path $pkgDir 'sqlite0981\build\net40\x86\SQLite.Interop.dll'); Dst = 'x86\SQLite.Interop.dll' },
+    @{ Src = (Join-Path $pkgDir 'sqlite0981\build\net40\x64\SQLite.Interop.dll'); Dst = 'x64\SQLite.Interop.dll' },
+    @{ Src = (Join-Path $pkgDir 'npoi241\lib\net40\NPOI.dll'); Dst = 'NPOI.dll' },
+    @{ Src = (Join-Path $pkgDir 'npoi241\lib\net40\NPOI.OOXML.dll'); Dst = 'NPOI.OOXML.dll' },
+    @{ Src = (Join-Path $pkgDir 'npoi241\lib\net40\NPOI.OpenXml4Net.dll'); Dst = 'NPOI.OpenXml4Net.dll' },
+    @{ Src = (Join-Path $pkgDir 'npoi241\lib\net40\NPOI.OpenXmlFormats.dll'); Dst = 'NPOI.OpenXmlFormats.dll' },
+    @{ Src = (Join-Path $pkgDir 'sharpziplib086\lib\20\ICSharpCode.SharpZipLib.dll'); Dst = 'ICSharpCode.SharpZipLib.dll' },
     @{ Src = (Join-Path $pkgDir 'bouncycastle189\lib\net40\BouncyCastle.Crypto.dll'); Dst = 'BouncyCastle.Crypto.dll' }
 )
 foreach ($d in $dlls) {
@@ -34,7 +36,7 @@ $refs = @(
     (Join-Path $frameworkDir 'System.dll'), (Join-Path $frameworkDir 'System.Core.dll'),
     (Join-Path $frameworkDir 'System.Data.dll'), (Join-Path $frameworkDir 'System.Drawing.dll'),
     (Join-Path $frameworkDir 'System.Windows.Forms.dll'), (Join-Path $frameworkDir 'System.Xml.dll'),
-    (Join-Path $frameworkDir 'System.Configuration.dll')
+    (Join-Path $frameworkDir 'System.Configuration.dll'), (Join-Path $frameworkDir 'System.Runtime.Serialization.dll')
 )
 foreach ($d in $dlls) {
     if ($d.Dst -eq 'System.Data.SQLite.dll' -or $d.Dst -like 'NPOI*' -or $d.Dst -like 'ICSharpCode*' -or $d.Dst -like 'BouncyCastle*') {

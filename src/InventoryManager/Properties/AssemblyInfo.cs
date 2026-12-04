@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 
 [assembly: AssemblyTitle("库存管理系统")]
-[assembly: AssemblyDescription("Windows 7 及以上单机版库存管理软件")]
+[assembly: AssemblyDescription("Windows XP SP3 及以上单机版库存管理软件")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("库存管理系统")]

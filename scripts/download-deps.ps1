@@ -7,9 +7,9 @@ New-Item -ItemType Directory -Force -Path $pkgDir | Out-Null
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $packages = @(
-    @{ Name = 'sqlite-stub'; Url = 'https://www.nuget.org/api/v2/package/Stub.System.Data.SQLite.Core.NetFramework/1.0.118' },
-    @{ Name = 'npoi256'; Url = 'https://www.nuget.org/api/v2/package/NPOI/2.5.6' },
-    @{ Name = 'sharpziplib-133'; Url = 'https://www.nuget.org/api/v2/package/SharpZipLib/1.3.3' },
+    @{ Name = 'sqlite0981'; Url = 'https://www.nuget.org/api/v2/package/System.Data.SQLite.Core/1.0.98.1' },
+    @{ Name = 'npoi241'; Url = 'https://www.nuget.org/api/v2/package/NPOI/2.4.1' },
+    @{ Name = 'sharpziplib086'; Url = 'https://www.nuget.org/api/v2/package/SharpZipLib/0.86.0' },
     @{ Name = 'bouncycastle189'; Url = 'https://www.nuget.org/api/v2/package/Portable.BouncyCastle/1.8.9' }
 )
 
