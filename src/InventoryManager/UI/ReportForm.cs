@@ -83,8 +83,8 @@ namespace InventoryManager.UI
             return grid;
         }
 
-        private string FromDate { get { return dtFrom.Value.ToString("yyyy-MM-dd"); } }
-        private string ToDate { get { return dtTo.Value.ToString("yyyy-MM-dd"); } }
+        private string FromDate { get { return DateTimeHelper.IsoDate(dtFrom.Value); } }
+        private string ToDate { get { return DateTimeHelper.IsoDate(dtTo.Value); } }
 
         private void LoadAll()
         {
@@ -111,7 +111,7 @@ namespace InventoryManager.UI
             if (table == null) { UiHelper.ShowError("没有可导出的数据。"); return; }
             SaveFileDialog dialog = new SaveFileDialog();
             dialog.Filter = "Excel 文件|*.xlsx";
-            dialog.FileName = name + "_" + DateTime.Now.ToString("yyyyMMdd_HHmm") + ".xlsx";
+            dialog.FileName = name + "_" + DateTimeHelper.CompactMinute(DateTime.Now) + ".xlsx";
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
             try
             {

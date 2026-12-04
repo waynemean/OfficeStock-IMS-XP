@@ -54,7 +54,7 @@ namespace InventoryManager.Data
                 "INSERT INTO Users(UserName,Role,PasswordHash,Salt,Enabled,MustChangePassword,CreatedAt) " +
                 "VALUES(@name,@role,@hash,@salt,1,1,@now)",
                 DbHelper.P("@name", userName), DbHelper.P("@role", role), DbHelper.P("@hash", hash),
-                DbHelper.P("@salt", salt), DbHelper.P("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")));
+                DbHelper.P("@salt", salt), DbHelper.P("@now", DateTimeHelper.IsoSecond(DateTime.Now)));
         }
 
         public static int SetEnabled(int id, bool enabled)

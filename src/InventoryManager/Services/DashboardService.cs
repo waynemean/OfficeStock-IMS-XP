@@ -17,14 +17,14 @@ namespace InventoryManager.Services
                 "SELECT substr(CreatedAt,1,10) AS 日期,SUM(TotalQuantity) AS 领用数量 " +
                 "FROM IssueOuts WHERE CreatedAt>=@from " +
                 "GROUP BY substr(CreatedAt,1,10) ORDER BY 日期";
-            string from = DateTime.Now.AddDays(-days + 1).ToString("yyyy-MM-dd");
+            string from = DateTimeHelper.IsoDate(DateTime.Now.AddDays(-days + 1));
             return DbHelper.Query(sql, DbHelper.P("@from", from + " 00:00:00"));
         }
 
         public static DataTable GetKpi()
         {
-            string today = DateTime.Now.ToString("yyyy-MM-dd");
-            string month = DateTime.Now.ToString("yyyy-MM") + "-01";
+            string today = DateTimeHelper.IsoDate(DateTime.Now);
+            string month = DateTimeHelper.IsoMonthStart(DateTime.Now);
             string sql =
                 "SELECT " +
                 "(SELECT COUNT(*) FROM IssueOuts WHERE substr(CreatedAt,1,10)=@t) AS 今日领用笔数," +

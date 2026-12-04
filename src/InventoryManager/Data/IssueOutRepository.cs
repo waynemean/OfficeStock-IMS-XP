@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SQLite;
-using InventoryManager.Models;
+using InventoryManager.Models;using InventoryManager.Common;
+
 
 namespace InventoryManager.Data
 {
@@ -15,7 +16,7 @@ namespace InventoryManager.Data
             {
                 try
                 {
-                    string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    string now = DateTimeHelper.IsoSecond(DateTime.Now);
                     DbHelper.ExecuteNonQuery(conn, tran,
                         "INSERT INTO IssueOuts(OutNo,DepartmentId,TotalQuantity,Operator,Receiver,ReceiverId,Remark,CreatedAt) " +
                         "VALUES(@no,@did,@total,@op,@receiver,@rid,@remark,@now)",
@@ -126,7 +127,7 @@ namespace InventoryManager.Data
 
         public static string NextOutNo()
         {
-            string prefix = "LY" + DateTime.Now.ToString("yyyyMMdd") + "-";
+            string prefix = "LY" + DateTimeHelper.CompactDate(DateTime.Now) + "-";
             object value = DbHelper.ExecuteScalar(
                 "SELECT OutNo FROM IssueOuts WHERE OutNo LIKE @p ORDER BY OutNo DESC LIMIT 1",
                 DbHelper.P("@p", prefix + "%"));

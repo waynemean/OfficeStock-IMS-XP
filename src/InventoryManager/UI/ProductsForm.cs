@@ -158,7 +158,7 @@ namespace InventoryManager.UI
         {
             SaveFileDialog dialog = new SaveFileDialog();
             dialog.Filter = "Excel 文件|*.xlsx";
-            dialog.FileName = "商品档案_" + DateTime.Now.ToString("yyyyMMdd") + ".xlsx";
+            dialog.FileName = "商品档案_" + DateTimeHelper.CompactDate(DateTime.Now) + ".xlsx";
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
             try
             {

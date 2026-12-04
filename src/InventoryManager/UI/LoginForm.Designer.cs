@@ -1,3 +1,5 @@
+using InventoryManager.Common;
+
 namespace InventoryManager.UI
 {
     partial class LoginForm
@@ -39,13 +41,13 @@ namespace InventoryManager.UI
 
             this.lblTitle.Text = "库存管理系统";
             this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Font = new System.Drawing.Font("微软雅黑", 22F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.Font = UiFont.Create( 22F, System.Drawing.FontStyle.Bold);
             this.lblTitle.Location = new System.Drawing.Point(36, 22);
             this.lblTitle.Size = new System.Drawing.Size(300, 40);
 
             this.lblSubtitle.Text = "Windows XP SP3 及以上 · 单机版";
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(200, 220, 240);
-            this.lblSubtitle.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.lblSubtitle.Font = UiFont.Create( 10F);
             this.lblSubtitle.Location = new System.Drawing.Point(38, 66);
             this.lblSubtitle.Size = new System.Drawing.Size(300, 24);
 
@@ -63,21 +65,21 @@ namespace InventoryManager.UI
             this.lblUser.Text = "账号";
             this.lblUser.Location = new System.Drawing.Point(42, 36);
             this.lblUser.Size = new System.Drawing.Size(70, 26);
-            this.lblUser.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.lblUser.Font = UiFont.Create( 10F);
 
             this.txtUser.Location = new System.Drawing.Point(120, 32);
             this.txtUser.Size = new System.Drawing.Size(250, 30);
-            this.txtUser.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.txtUser.Font = UiFont.Create( 10F);
             this.txtUser.TabIndex = 1;
 
             this.lblPassword.Text = "密码";
             this.lblPassword.Location = new System.Drawing.Point(42, 86);
             this.lblPassword.Size = new System.Drawing.Size(70, 26);
-            this.lblPassword.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.lblPassword.Font = UiFont.Create( 10F);
 
             this.txtPassword.Location = new System.Drawing.Point(120, 82);
             this.txtPassword.Size = new System.Drawing.Size(250, 30);
-            this.txtPassword.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.txtPassword.Font = UiFont.Create( 10F);
             this.txtPassword.UseSystemPasswordChar = true;
             this.txtPassword.TabIndex = 2;
 
@@ -95,7 +97,7 @@ namespace InventoryManager.UI
 
             this.lblFooter.Text = "默认账号 admin / admin123，首次登录后请修改密码";
             this.lblFooter.ForeColor = System.Drawing.Color.FromArgb(107, 114, 128);
-            this.lblFooter.Font = new System.Drawing.Font("微软雅黑", 9F);
+            this.lblFooter.Font = UiFont.Create( 9F);
             this.lblFooter.Location = new System.Drawing.Point(42, 205);
             this.lblFooter.Size = new System.Drawing.Size(360, 30);
 

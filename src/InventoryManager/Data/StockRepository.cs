@@ -1,6 +1,7 @@
 using System;
 using System.Data;
-using System.Data.SQLite;
+using System.Data.SQLite;using InventoryManager.Common;
+
 
 namespace InventoryManager.Data
 {
@@ -154,7 +155,7 @@ namespace InventoryManager.Data
                 DbHelper.P("@pid", productId), DbHelper.P("@type", type), DbHelper.P("@qty", quantity),
                 DbHelper.P("@before", before), DbHelper.P("@after", after), DbHelper.P("@op", operatorName),
                 DbHelper.P("@remark", remark), DbHelper.P("@sid", sid), DbHelper.P("@did", did),
-                DbHelper.P("@ref", refNo), DbHelper.P("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")));
+                DbHelper.P("@ref", refNo), DbHelper.P("@now", DateTimeHelper.IsoSecond(DateTime.Now)));
         }
 
         private static void WriteBalance(SQLiteConnection conn, SQLiteTransaction tran, int productId, double quantity)
@@ -162,7 +163,7 @@ namespace InventoryManager.Data
             DbHelper.ExecuteNonQuery(conn, tran,
                 "INSERT OR REPLACE INTO InventoryBalances(ProductId,Quantity,UpdatedAt) VALUES(@pid,@qty,@now)",
                 DbHelper.P("@pid", productId), DbHelper.P("@qty", quantity),
-                DbHelper.P("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")));
+                DbHelper.P("@now", DateTimeHelper.IsoSecond(DateTime.Now)));
         }
     }
 }

@@ -11,7 +11,7 @@ internal static class MigrationTest
             AppSettings.Initialize();
             System.IO.File.Delete(AppSettings.DbPath);
 
-            string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            string now = DateTimeHelper.IsoSecond(DateTime.Now);
             DbHelper.ExecuteNonQuery("CREATE TABLE IssueOuts (Id INTEGER PRIMARY KEY AUTOINCREMENT, OutNo TEXT NOT NULL UNIQUE, DepartmentId INTEGER NOT NULL, TotalQuantity REAL NOT NULL DEFAULT 0, Operator TEXT NOT NULL, Remark TEXT, CreatedAt TEXT NOT NULL)");
             DbHelper.ExecuteNonQuery("INSERT INTO IssueOuts(OutNo,DepartmentId,TotalQuantity,Operator,Remark,CreatedAt) VALUES('OLD001',1,5,'admin','历史单据','" + now + "')");
             DbHelper.ExecuteNonQuery("CREATE TABLE SchemaVersions (Version INTEGER PRIMARY KEY, AppliedAt TEXT NOT NULL, Description TEXT)");

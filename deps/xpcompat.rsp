@@ -1,0 +1,8 @@
+﻿/target:exe
+/nologo
+/out:C:\Users\Wayne\CodeBuddy\20260909084613\OfficeStock-IMS-XP\dist\InventoryManager\XpCompatibilityTest.exe
+/r:C:\Windows\Microsoft.NET\Framework\v4.0.30319\System.dll
+/r:C:\Windows\Microsoft.NET\Framework\v4.0.30319\System.Drawing.dll
+C:\Users\Wayne\CodeBuddy\20260909084613\OfficeStock-IMS-XP\src\InventoryManager\Common\DateTimeHelper.cs
+C:\Users\Wayne\CodeBuddy\20260909084613\OfficeStock-IMS-XP\src\InventoryManager\Common\UiFont.cs
+C:\Users\Wayne\CodeBuddy\20260909084613\OfficeStock-IMS-XP\tests\XpCompatibilityTest.cs

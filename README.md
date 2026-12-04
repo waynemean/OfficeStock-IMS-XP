@@ -49,6 +49,15 @@ python .\scripts\make_icon.py
 # 逻辑测试
 .\tests\RunLogicTest.ps1
 
+# 数据库迁移测试
+.\tests\RunMigrationTest.ps1
+
+# UI 测试
+.\tests\RunUiTest.ps1
+
+# XP 兼容测试（字体回退与日期格式）
+.\tests\RunXpCompatibilityTest.ps1
+
 # 冒烟测试
 .\tests\SmokeTest.ps1
 ```
@@ -59,7 +68,7 @@ python .\scripts\make_icon.py
 
 - `src/InventoryManager/`：C# 源码（Program、Models、Common、Data、Services、UI）
 - `scripts/`：依赖下载、编译、运行脚本
-- `tests/`：逻辑测试与冒烟测试
+- `tests/`：逻辑、迁移、UI、XP 兼容与冒烟测试
 - `docs/`：使用说明
 - `测试数据/`：商品档案 Excel 测试数据
 - `deps/packages/`：NuGet 依赖缓存
@@ -83,4 +92,5 @@ python .\scripts\make_icon.py
 - 数据库迁移采用幂等版本表，只新增表和字段，不重建旧表、不改动用户密码哈希和盐值
 - 所有 SQL 使用参数化查询；密码使用 PBKDF2（10000 次迭代）加盐存储，不保存明文
 - 查询结果限制返回行数，避免界面卡顿
-- 界面使用 WinForms 原生控件 + 自研主题管理器，字体为微软雅黑（XP 未安装该字体时自动回退到系统默认字体，不影响功能）
+- 界面使用 WinForms 原生控件 + 自研主题管理器；`UiFont` 启动时探测字体，XP 缺失微软雅黑时自动回退到宋体
+- 日期字符串统一由 `DateTimeHelper` 生成，避免 XP/.NET 4.0 区域设置下 `DateTime.ToString` 自定义格式抛异常

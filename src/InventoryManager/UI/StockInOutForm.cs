@@ -56,7 +56,7 @@ namespace InventoryManager.UI
             txtRemark = new TextBox { Location = new Point(472, 58), Size = new Size(280, 28) };
             form.Controls.Add(l5); form.Controls.Add(txtRemark);
 
-            lblBalance = new Label { Text = "当前库存：--", Location = new Point(18, 104), Size = new Size(300, 26), Font = new Font("微软雅黑", 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
+            lblBalance = new Label { Text = "当前库存：--", Location = new Point(18, 104), Size = new Size(300, 26), Font = UiFont.Create( 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
             form.Controls.Add(lblBalance);
 
             Button btnSubmit = new Button { Text = "保存入库单", Location = new Point(620, 102), Size = new Size(120, 34) };
@@ -69,7 +69,7 @@ namespace InventoryManager.UI
             btnClear.Click += delegate { txtQuantity.Text = ""; txtUnitCost.Text = "0"; txtRemark.Text = ""; };
             form.Controls.Add(btnClear);
 
-            Label tip = new Label { Text = "最近入库流水", Dock = DockStyle.Top, Height = 28, Padding = new Padding(14, 6, 0, 0), Font = new Font("微软雅黑", 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
+            Label tip = new Label { Text = "最近入库流水", Dock = DockStyle.Top, Height = 28, Padding = new Padding(14, 6, 0, 0), Font = UiFont.Create( 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
             dgvHistory = new DataGridView { Dock = DockStyle.Fill };
             UiHelper.StyleGrid(dgvHistory);
 

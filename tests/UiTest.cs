@@ -34,7 +34,7 @@ internal static class UiTest
             {
                 DepartmentName = "测试部门",
                 Operator = "tester",
-                CreatedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm")
+                CreatedAt = DateTimeHelper.IsoMinute(DateTime.Now)
             };
             printData.Items.Add(new IssueOutPrintRow { Code = "T001", ProductName = "测试商品", Unit = "个", Quantity = 1 });
             using (IssueOutPrintDocument printDoc = new IssueOutPrintDocument(printData))
@@ -74,7 +74,7 @@ internal static class UiTest
                 TakeNo = "PDTEST",
                 Operator = "tester",
                 Status = "进行中",
-                CreatedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm")
+                CreatedAt = DateTimeHelper.IsoMinute(DateTime.Now)
             };
             takePrintData.Items.Add(new StockTakePrintRow
             {

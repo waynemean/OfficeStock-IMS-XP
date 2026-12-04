@@ -68,7 +68,7 @@ namespace InventoryManager.UI
 
             Panel bottom = new Panel { Dock = DockStyle.Bottom, Height = 56, BackColor = UiHelper.Surface, Padding = new Padding(12) };
             bottom.Tag = "card";
-            lblSelected = new Label { Text = "已选商品(0)", Location = new Point(14, 16), Size = new Size(200, 26), ForeColor = UiHelper.Primary, Font = new Font("微软雅黑", 10, FontStyle.Bold) };
+            lblSelected = new Label { Text = "已选商品(0)", Location = new Point(14, 16), Size = new Size(200, 26), ForeColor = UiHelper.Primary, Font = UiFont.Create( 10, FontStyle.Bold) };
             Button btnOk = UiButton("选好了", 720, true);
             btnOk.Click += OnOk;
             Button btnCancel = UiButton("取消", 816);

@@ -168,7 +168,7 @@ namespace InventoryManager.UI
 
         private void OnExport()
         {
-            SaveFileDialog dialog = new SaveFileDialog { Filter = "Excel 文件|*.xlsx", FileName = "部门档案_" + DateTime.Now.ToString("yyyyMMdd") + ".xlsx" };
+            SaveFileDialog dialog = new SaveFileDialog { Filter = "Excel 文件|*.xlsx", FileName = "部门档案_" + DateTimeHelper.CompactDate(DateTime.Now) + ".xlsx" };
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
             try { ExcelImportExportService.Export((DataTable)dgv.DataSource, dialog.FileName, "部门档案"); UiHelper.ShowInfo("导出成功。"); }
             catch (Exception ex) { UiHelper.ShowError("导出失败：" + ex.Message); }

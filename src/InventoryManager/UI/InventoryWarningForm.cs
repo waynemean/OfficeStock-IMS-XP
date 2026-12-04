@@ -28,7 +28,7 @@ namespace InventoryManager.UI
             Panel bar = new Panel { Dock = DockStyle.Top, Height = 56, BackColor = UiHelper.Surface };
             bar.Tag = "card";
             lblSummary = new Label { Text = "预警商品：0 项", Location = new Point(20, 17), Size = new Size(240, 26),
-                ForeColor = UiHelper.Danger, Font = new Font("微软雅黑", 11, FontStyle.Bold) };
+                ForeColor = UiHelper.Danger, Font = UiFont.Create( 11, FontStyle.Bold) };
             bar.Controls.Add(lblSummary);
             bar.Controls.Add(new Label { Text = "商品单独阈值优先，否则使用「设置 → 库存预警」中的全局阈值", Location = new Point(300, 17), Size = new Size(560, 26), ForeColor = UiHelper.Secondary });
 
@@ -40,7 +40,7 @@ namespace InventoryManager.UI
                 {
                     if (e.Value.ToString() == "缺货") { e.CellStyle.ForeColor = UiHelper.Danger; e.CellStyle.BackColor = Color.FromArgb(255, 235, 235); }
                     else { e.CellStyle.ForeColor = UiHelper.Warning; e.CellStyle.BackColor = Color.FromArgb(255, 248, 225); }
-                    e.CellStyle.Font = new Font("微软雅黑", 10, FontStyle.Bold);
+                    e.CellStyle.Font = UiFont.Create( 10, FontStyle.Bold);
                 }
             };
 

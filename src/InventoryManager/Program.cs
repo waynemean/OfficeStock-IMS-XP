@@ -16,7 +16,6 @@ namespace InventoryManager
             try
             {
                 CultureInfo culture = new CultureInfo("zh-CN");
-                culture.DateTimeFormat.Calendar = new GregorianCalendar();
                 Thread.CurrentThread.CurrentCulture = culture;
                 Thread.CurrentThread.CurrentUICulture = culture;
                 AppSettings.Initialize();
@@ -41,7 +40,7 @@ namespace InventoryManager
             catch (Exception ex)
             {
                 AppLogger.Error(ex);
-                MessageBox.Show("程序启动失败：" + ex.Message, "办公用品库存管理系统", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("程序启动失败：\r\n" + UiHelper.FormatError(ex), "办公用品库存管理系统", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

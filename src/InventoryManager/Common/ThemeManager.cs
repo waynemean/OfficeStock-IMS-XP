@@ -223,9 +223,9 @@ namespace InventoryManager.Common
         {
             float size = current != null && current.Size >= 9 ? current.Size : defaultSize;
             FontStyle style = current != null ? current.Style : FontStyle.Regular;
-            if (current != null && current.FontFamily.Name == "微软雅黑" && Math.Abs(current.Size - size) < 0.01f)
+            if (current != null && current.FontFamily.Name == UiFont.SafeFamilyName && Math.Abs(current.Size - size) < 0.01f)
                 return current;
-            return new Font("微软雅黑", size, style);
+            return UiFont.Create( size, style);
         }
 
         private static void Register(ThemePalette palette) { Themes[palette.Key] = palette; }

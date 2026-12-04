@@ -37,7 +37,7 @@ namespace InventoryManager.UI
                 BorderStyle = BorderStyle.None,
                 BackColor = UiHelper.Surface,
                 ForeColor = UiHelper.TextMain,
-                Font = new Font("微软雅黑", 10),
+                Font = UiFont.Create( 10),
                 Padding = new Padding(10)
             };
             page.Controls.Add(text);

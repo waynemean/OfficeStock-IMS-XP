@@ -59,8 +59,8 @@ namespace InventoryManager.UI
 
         private void LoadData()
         {
-            string from = dtFrom.Value.ToString("yyyy-MM-dd");
-            string to = dtTo.Value.ToString("yyyy-MM-dd");
+            string from = DateTimeHelper.IsoDate(dtFrom.Value);
+            string to = DateTimeHelper.IsoDate(dtTo.Value);
             dgv.DataSource = OperationLogRepository.Search(from, to, txtKeyword.Text, 2000);
         }
     }

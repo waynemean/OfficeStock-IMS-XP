@@ -59,7 +59,7 @@ namespace InventoryManager.UI
                 Height = 30,
                 TextAlign = ContentAlignment.MiddleLeft,
                 Padding = new Padding(14, 0, 0, 0),
-                Font = new Font("微软雅黑", 9, FontStyle.Bold),
+                Font = UiFont.Create( 9, FontStyle.Bold),
                 ForeColor = UiHelper.Secondary,
                 Tag = "muted"
             };
@@ -76,7 +76,7 @@ namespace InventoryManager.UI
                 Height = 40,
                 TextAlign = ContentAlignment.MiddleLeft,
                 Padding = new Padding(16, 0, 0, 0),
-                Font = new Font("微软雅黑", 10),
+                Font = UiFont.Create( 10),
                 Cursor = Cursors.Hand,
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Color.Transparent,

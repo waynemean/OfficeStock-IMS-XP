@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using InventoryManager.Models;
+using InventoryManager.Models;using InventoryManager.Common;
+
 
 namespace InventoryManager.Data
 {
@@ -108,6 +109,6 @@ namespace InventoryManager.Data
             };
         }
 
-        private static string Now() { return DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"); }
+        private static string Now() { return DateTimeHelper.IsoSecond(DateTime.Now); }
     }
 }

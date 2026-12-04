@@ -44,29 +44,29 @@ namespace InventoryManager.UI
             Panel root = new Panel { Dock = DockStyle.Fill, Padding = new Padding(20) };
 
             Label title = new Label { Text = "库存概览", Location = new Point(20, 16), Size = new Size(240, 36),
-                Font = new Font("微软雅黑", 20, FontStyle.Bold), ForeColor = UiHelper.Primary };
+                Font = UiFont.Create( 20, FontStyle.Bold), ForeColor = UiHelper.Primary };
             Label welcome = new Label { Location = new Point(20, 54), Size = new Size(480, 24),
-                Font = new Font("微软雅黑", 10), ForeColor = UiHelper.Secondary };
-            welcome.Text = "欢迎回来，" + AuthService.CurrentUserName + " · " + DateTime.Now.ToString("yyyy-MM-dd");
+                Font = UiFont.Create( 10), ForeColor = UiHelper.Secondary };
+            welcome.Text = "欢迎回来，" + AuthService.CurrentUserName + " · " + DateTimeHelper.IsoDate(DateTime.Now);
 
             kpiPanel = new FlowLayoutPanel { Location = new Point(20, 92), Size = new Size(950, 110), FlowDirection = FlowDirection.LeftToRight, WrapContents = true };
 
             chartPanel = new Panel { Location = new Point(20, 216), Size = new Size(600, 250), BackColor = UiHelper.Surface, Tag = "card" };
             Label chartTitle = new Label { Text = "部门领用趋势（近7天）", Dock = DockStyle.Top, Height = 32,
-                Font = new Font("微软雅黑", 12, FontStyle.Bold), ForeColor = UiHelper.Primary, Padding = new Padding(12, 6, 0, 0) };
+                Font = UiFont.Create( 12, FontStyle.Bold), ForeColor = UiHelper.Primary, Padding = new Padding(12, 6, 0, 0) };
             chartPanel.Controls.Add(chartTitle);
             chartPanel.Paint += ChartPaint;
 
             Panel notice = new Panel { Location = new Point(636, 216), Size = new Size(334, 250), BackColor = UiHelper.Surface, Tag = "card", Padding = new Padding(14) };
             Label noticeTitle = new Label { Text = "公告 · 新手入门", Dock = DockStyle.Top, Height = 30,
-                Font = new Font("微软雅黑", 12, FontStyle.Bold), ForeColor = UiHelper.Primary };
+                Font = UiFont.Create( 12, FontStyle.Bold), ForeColor = UiHelper.Primary };
             notice.Controls.Add(noticeTitle);
             lblNotice = new Label { Text = NoticeText(), Location = new Point(14, 42), Size = new Size(306, 190),
-                Font = new Font("微软雅黑", 10), ForeColor = UiHelper.TextMain };
+                Font = UiFont.Create( 10), ForeColor = UiHelper.TextMain };
             notice.Controls.Add(lblNotice);
 
             Label shortTitle = new Label { Text = "快捷功能", Location = new Point(20, 482), Size = new Size(200, 30),
-                Font = new Font("微软雅黑", 14, FontStyle.Bold), ForeColor = UiHelper.Primary };
+                Font = UiFont.Create( 14, FontStyle.Bold), ForeColor = UiHelper.Primary };
             shortcutsPanel = new FlowLayoutPanel { Location = new Point(20, 518), Size = new Size(950, 190), FlowDirection = FlowDirection.LeftToRight, WrapContents = true };
 
             root.Controls.Add(shortcutsPanel); root.Controls.Add(shortTitle);
@@ -124,8 +124,8 @@ namespace InventoryManager.UI
             Panel bar = new Panel { Dock = DockStyle.Left, Width = 5, BackColor = color };
             bar.Tag = "card";
             card.Controls.Add(bar);
-            card.Controls.Add(new Label { Text = label, Location = new Point(16, 14), Size = new Size(130, 24), ForeColor = UiHelper.Secondary, Font = new Font("微软雅黑", 9) });
-            card.Controls.Add(new Label { Text = value, Location = new Point(16, 42), Size = new Size(130, 34), ForeColor = color, Font = new Font("微软雅黑", 15, FontStyle.Bold) });
+            card.Controls.Add(new Label { Text = label, Location = new Point(16, 14), Size = new Size(130, 24), ForeColor = UiHelper.Secondary, Font = UiFont.Create( 9) });
+            card.Controls.Add(new Label { Text = value, Location = new Point(16, 42), Size = new Size(130, 34), ForeColor = color, Font = UiFont.Create( 15, FontStyle.Bold) });
             kpiPanel.Controls.Add(card);
         }
 
@@ -142,7 +142,7 @@ namespace InventoryManager.UI
                 b.FlatAppearance.BorderColor = UiHelper.GridColorSafe;
                 b.BackColor = UiHelper.Surface;
                 b.ForeColor = UiHelper.Primary;
-                b.Font = new Font("微软雅黑", 10, FontStyle.Bold);
+                b.Font = UiFont.Create( 10, FontStyle.Bold);
                 string target = _shortcutTargets.ContainsKey(item.Key) ? _shortcutTargets[item.Key] : "";
                 b.Click += delegate { if (Navigate != null && target.Length > 0) Navigate(this, target); };
                 shortcutsPanel.Controls.Add(b);

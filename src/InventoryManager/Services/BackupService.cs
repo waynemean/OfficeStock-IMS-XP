@@ -13,7 +13,7 @@ namespace InventoryManager.Services
         {
             if (!File.Exists(AppSettings.DbPath)) throw new InvalidOperationException("数据库文件不存在，无需备份。");
             if (!Directory.Exists(AppSettings.BackupDir)) Directory.CreateDirectory(AppSettings.BackupDir);
-            string stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            string stamp = DateTimeHelper.CompactSecond(DateTime.Now);
             string target = Path.Combine(AppSettings.BackupDir, "inventory_backup_" + stamp + ".db");
             File.Copy(AppSettings.DbPath, target, true);
             OperationLogRepository.Add(AuthService.CurrentUserName, "数据备份", Path.GetFileName(target));

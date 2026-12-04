@@ -1,3 +1,5 @@
+using InventoryManager.Common;
+
 namespace InventoryManager.UI
 {
     partial class MainForm
@@ -38,13 +40,13 @@ namespace InventoryManager.UI
             this.lblTitle.Text = "办公用品库存管理系统";
             this.lblTitle.Tag = "header-title";
             this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Font = new System.Drawing.Font("微软雅黑", 17F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.Font = UiFont.Create( 17F, System.Drawing.FontStyle.Bold);
             this.lblTitle.Location = new System.Drawing.Point(24, 16);
             this.lblTitle.Size = new System.Drawing.Size(300, 34);
 
             this.lblUser.Tag = "header-user";
             this.lblUser.ForeColor = System.Drawing.Color.FromArgb(220, 235, 250);
-            this.lblUser.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.lblUser.Font = UiFont.Create( 10F);
             this.lblUser.Location = new System.Drawing.Point(620, 22);
             this.lblUser.Size = new System.Drawing.Size(220, 26);
             this.lblUser.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -72,7 +74,7 @@ namespace InventoryManager.UI
             this.statusStrip.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.statusStrip.Items.Add(this.lblStatus);
             this.lblStatus.Text = "就绪";
-            this.lblStatus.Font = new System.Drawing.Font("微软雅黑", 9F);
+            this.lblStatus.Font = UiFont.Create( 9F);
 
             this.ClientSize = new System.Drawing.Size(1180, 720);
             this.Controls.Add(this.panelContent);

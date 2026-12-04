@@ -41,10 +41,10 @@ namespace InventoryManager.UI
             bar.Controls.Add(B("完成盘点", 500, delegate { OnFinish(); }, true));
             bar.Controls.Add(B("打印", 600, delegate { OnPrint(); }, false));
             bar.Controls.Add(B("导出差异", 700, delegate { OnExport(); }, false));
-            lblStatus = new Label { Location = new Point(810, 18), Size = new Size(160, 26), ForeColor = UiHelper.Secondary, Font = new Font("微软雅黑", 9) };
+            lblStatus = new Label { Location = new Point(810, 18), Size = new Size(160, 26), ForeColor = UiHelper.Secondary, Font = UiFont.Create( 9) };
             bar.Controls.Add(lblStatus);
 
-            Label lblItems = new Label { Text = "盘点明细（直接修改「实盘数量」列）", Dock = DockStyle.Top, Height = 28, Padding = new Padding(14, 6, 0, 0), Font = new Font("微软雅黑", 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
+            Label lblItems = new Label { Text = "盘点明细（直接修改「实盘数量」列）", Dock = DockStyle.Top, Height = 28, Padding = new Padding(14, 6, 0, 0), Font = UiFont.Create( 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
             dgvItems = new DataGridView { Dock = DockStyle.Top, Height = 280, Tag = "editable" };
             UiHelper.StyleGrid(dgvItems, false);
             _itemTable = new DataTable();
@@ -85,7 +85,7 @@ namespace InventoryManager.UI
                 }
             };
 
-            Label lblHistory = new Label { Text = "历史盘点单（双击载入）", Dock = DockStyle.Top, Height = 28, Padding = new Padding(14, 6, 0, 0), Font = new Font("微软雅黑", 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
+            Label lblHistory = new Label { Text = "历史盘点单（双击载入）", Dock = DockStyle.Top, Height = 28, Padding = new Padding(14, 6, 0, 0), Font = UiFont.Create( 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
             dgvHistory = new DataGridView { Dock = DockStyle.Fill };
             UiHelper.StyleGrid(dgvHistory);
             dgvHistory.DoubleClick += delegate { OnLoadTake(); };
@@ -145,7 +145,7 @@ namespace InventoryManager.UI
                 TakeNo = take == null ? "（保存后生成）" : take.TakeNo,
                 Operator = take == null ? AuthService.CurrentUserName : take.Operator,
                 Status = take == null ? "" : take.Status,
-                CreatedAt = take == null ? DateTime.Now.ToString("yyyy-MM-dd HH:mm") : take.CreatedAt,
+                CreatedAt = take == null ? DateTimeHelper.IsoMinute(DateTime.Now) : take.CreatedAt,
                 FinishedAt = take == null ? "" : take.FinishedAt,
                 Remark = take == null ? txtRemark.Text : take.Remark
             };
@@ -286,7 +286,7 @@ namespace InventoryManager.UI
         {
             if (_currentTakeId <= 0) { UiHelper.ShowError("请先新建或选择盘点单。"); return; }
             DataTable table = StockTakeService.GetDifferenceReport(_currentTakeId);
-            SaveFileDialog dialog = new SaveFileDialog { Filter = "Excel 文件|*.xlsx", FileName = "盘点差异_" + DateTime.Now.ToString("yyyyMMdd_HHmm") + ".xlsx" };
+            SaveFileDialog dialog = new SaveFileDialog { Filter = "Excel 文件|*.xlsx", FileName = "盘点差异_" + DateTimeHelper.CompactMinute(DateTime.Now) + ".xlsx" };
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
             try { ExcelImportExportService.Export(table, dialog.FileName, "盘点差异"); UiHelper.ShowInfo("导出成功。"); }
             catch (Exception ex) { UiHelper.ShowError("导出失败：" + ex.Message); }

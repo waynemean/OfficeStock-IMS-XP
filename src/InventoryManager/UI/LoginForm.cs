@@ -47,7 +47,7 @@ namespace InventoryManager.UI
             catch (Exception ex)
             {
                 AppLogger.Error(ex);
-                UiHelper.ShowError(ex.Message);
+                UiHelper.ShowError(UiHelper.FormatError(ex));
             }
         }
 

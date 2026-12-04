@@ -46,7 +46,7 @@ namespace InventoryManager.UI
         private void BuildPayable(Panel body)
         {
             Panel bar = Bar();
-            lblPayableSum = new Label { Text = "应付合计：0", Location = new Point(400, 17), Size = new Size(220, 26), ForeColor = UiHelper.Danger, Font = new Font("微软雅黑", 10, FontStyle.Bold) };
+            lblPayableSum = new Label { Text = "应付合计：0", Location = new Point(400, 17), Size = new Size(220, 26), ForeColor = UiHelper.Danger, Font = UiFont.Create( 10, FontStyle.Bold) };
             bar.Controls.Add(lblPayableSum);
             bar.Controls.Add(B("刷新", 640, delegate { RefreshPayable(); }, false));
             bar.Controls.Add(B("导出 Excel", 740, delegate { Export(dgvPayable, "应付账款"); }, false));
@@ -126,8 +126,8 @@ namespace InventoryManager.UI
             dgvSupplierRec.DataSource = FinanceService.SupplierReconcile(id, DateFrom(), DateTo());
         }
 
-        private string DateFrom() { return dtFrom.Value.ToString("yyyy-MM-dd"); }
-        private string DateTo() { return dtTo.Value.ToString("yyyy-MM-dd"); }
+        private string DateFrom() { return DateTimeHelper.IsoDate(dtFrom.Value); }
+        private string DateTo() { return DateTimeHelper.IsoDate(dtTo.Value); }
 
         private void OnPayable()
         {
@@ -142,7 +142,7 @@ namespace InventoryManager.UI
         private void Export(DataGridView grid, string title)
         {
             if (grid.DataSource == null) { UiHelper.ShowError("没有可导出的数据。"); return; }
-            SaveFileDialog dialog = new SaveFileDialog { Filter = "Excel 文件|*.xlsx", FileName = title + "_" + DateTime.Now.ToString("yyyyMMdd") + ".xlsx" };
+            SaveFileDialog dialog = new SaveFileDialog { Filter = "Excel 文件|*.xlsx", FileName = title + "_" + DateTimeHelper.CompactDate(DateTime.Now) + ".xlsx" };
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
             try { ExcelImportExportService.Export((DataTable)grid.DataSource, dialog.FileName, title); UiHelper.ShowInfo("导出成功。"); }
             catch (Exception ex) { UiHelper.ShowError("导出失败：" + ex.Message); }

@@ -3,7 +3,8 @@ using System.Data;
 using System.IO;
 using NPOI.HSSF.UserModel;
 using NPOI.SS.UserModel;
-using NPOI.XSSF.UserModel;
+using NPOI.XSSF.UserModel;using InventoryManager.Common;
+
 
 namespace InventoryManager.Services
 {
@@ -129,7 +130,7 @@ namespace InventoryManager.Services
             {
                 case CellType.Numeric:
                     return DateUtil.IsCellDateFormatted(cell)
-                        ? cell.DateCellValue.ToString("yyyy-MM-dd")
+                        ? DateTimeHelper.IsoDate(cell.DateCellValue)
                         : cell.NumericCellValue.ToString();
                 case CellType.Boolean:
                     return cell.BooleanCellValue ? "是" : "否";

@@ -57,9 +57,9 @@ namespace InventoryManager.Common
             grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grid.ColumnHeadersDefaultCellStyle.BackColor = t.Primary;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            grid.ColumnHeadersDefaultCellStyle.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            grid.ColumnHeadersDefaultCellStyle.Font = UiFont.Create( 10F, FontStyle.Bold);
             grid.ColumnHeadersHeight = 32;
-            grid.DefaultCellStyle.Font = new Font("微软雅黑", 10F);
+            grid.DefaultCellStyle.Font = UiFont.Create( 10F);
             grid.DefaultCellStyle.ForeColor = t.TextMain;
             grid.DefaultCellStyle.SelectionBackColor = t.Selection;
             grid.DefaultCellStyle.SelectionForeColor = t.TextMain;
@@ -74,7 +74,7 @@ namespace InventoryManager.Common
             ThemePalette t = ThemeManager.Current;
             button.FlatStyle = FlatStyle.Flat;
             button.FlatAppearance.BorderSize = 0;
-            button.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            button.Font = UiFont.Create( 10F, FontStyle.Bold);
             button.Height = 34;
             button.BackColor = primary ? t.Accent : t.Surface;
             button.ForeColor = primary ? Color.White : t.TextMain;
@@ -114,7 +114,7 @@ namespace InventoryManager.Common
             {
                 Label label = new Label();
                 label.Text = title;
-                label.Font = new Font("微软雅黑", 12F, FontStyle.Bold);
+                label.Font = UiFont.Create( 12F, FontStyle.Bold);
                 label.ForeColor = Primary;
                 label.Dock = DockStyle.Top;
                 label.Height = 28;
@@ -127,7 +127,7 @@ namespace InventoryManager.Common
         {
             Label label = new Label();
             label.Text = text;
-            label.Font = new Font("微软雅黑", size, bold ? FontStyle.Bold : FontStyle.Regular);
+            label.Font = UiFont.Create( size, bold ? FontStyle.Bold : FontStyle.Regular);
             label.ForeColor = color;
             label.AutoSize = true;
             return label;
@@ -141,6 +141,13 @@ namespace InventoryManager.Common
         public static void ShowError(string message)
         {
             MessageBox.Show(message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        public static string FormatError(Exception ex)
+        {
+            if (ex == null) return "发生未知错误。";
+            return "[" + ex.GetType().Name + "] " + ex.Message
+                + "\r\n\r\n详细信息已写入日志：" + AppLogger.LogFilePath;
         }
 
         public static bool Confirm(string message)

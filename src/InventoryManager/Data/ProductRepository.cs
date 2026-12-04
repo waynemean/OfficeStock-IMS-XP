@@ -120,7 +120,7 @@ namespace InventoryManager.Data
                 DbHelper.P("@unit", unit), DbHelper.P("@cat", category),
                 DbHelper.P("@cost", cost), DbHelper.P("@price", price), DbHelper.P("@warn", warningStock),
                 DbHelper.P("@img", imagePath),
-                DbHelper.P("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")));
+                DbHelper.P("@now", DateTimeHelper.IsoSecond(DateTime.Now)));
             return Convert.ToInt32(DbHelper.ExecuteScalar("SELECT last_insert_rowid()"));
         }
 

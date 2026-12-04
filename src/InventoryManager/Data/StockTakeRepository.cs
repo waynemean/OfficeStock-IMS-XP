@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SQLite;
-using InventoryManager.Models;
+using InventoryManager.Models;using InventoryManager.Common;
+
 
 namespace InventoryManager.Data
 {
@@ -21,7 +22,7 @@ namespace InventoryManager.Data
                         "INSERT INTO StockTakes(TakeNo,Operator,Remark,Status,CreatedAt) VALUES(@no,@op,@remark,'进行中',@now)",
                         DbHelper.P("@no", no), DbHelper.P("@op", operatorName),
                         DbHelper.P("@remark", remark ?? ""),
-                        DbHelper.P("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")));
+                        DbHelper.P("@now", DateTimeHelper.IsoSecond(DateTime.Now)));
                     int id = Convert.ToInt32(DbHelper.ExecuteScalar(conn, tran, "SELECT last_insert_rowid()"));
 
                     DataTable products = DbHelper.Query(conn, tran,
@@ -141,7 +142,7 @@ namespace InventoryManager.Data
                     }
                     DbHelper.ExecuteNonQuery(conn, tran,
                         "UPDATE StockTakes SET Status='已完成',FinishedAt=@now WHERE Id=@id",
-                        DbHelper.P("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")),
+                        DbHelper.P("@now", DateTimeHelper.IsoSecond(DateTime.Now)),
                         DbHelper.P("@id", takeId));
                     tran.Commit();
                 }
@@ -193,7 +194,7 @@ namespace InventoryManager.Data
 
         private static string NextTakeNo(SQLiteConnection conn, SQLiteTransaction tran)
         {
-            string prefix = "PD" + DateTime.Now.ToString("yyyyMMdd") + "-";
+            string prefix = "PD" + DateTimeHelper.CompactDate(DateTime.Now) + "-";
             object value = DbHelper.ExecuteScalar(conn, tran,
                 "SELECT TakeNo FROM StockTakes WHERE TakeNo LIKE @p ORDER BY TakeNo DESC LIMIT 1",
                 DbHelper.P("@p", prefix + "%"));

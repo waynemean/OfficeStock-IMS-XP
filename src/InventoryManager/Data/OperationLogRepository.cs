@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.SQLite;
+using System.Data.SQLite;using InventoryManager.Common;
+
 
 namespace InventoryManager.Data
 {
@@ -12,7 +13,7 @@ namespace InventoryManager.Data
             DbHelper.ExecuteNonQuery(
                 "INSERT INTO OperationLogs(UserName,Action,Detail,CreatedAt) VALUES(@user,@action,@detail,@now)",
                 DbHelper.P("@user", userName), DbHelper.P("@action", action), DbHelper.P("@detail", detail),
-                DbHelper.P("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")));
+                DbHelper.P("@now", DateTimeHelper.IsoSecond(DateTime.Now)));
         }
 
         public static void Add(SQLiteConnection conn, SQLiteTransaction tran, string userName, string action, string detail)
@@ -20,7 +21,7 @@ namespace InventoryManager.Data
             DbHelper.ExecuteNonQuery(conn, tran,
                 "INSERT INTO OperationLogs(UserName,Action,Detail,CreatedAt) VALUES(@user,@action,@detail,@now)",
                 DbHelper.P("@user", userName), DbHelper.P("@action", action), DbHelper.P("@detail", detail),
-                DbHelper.P("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")));
+                DbHelper.P("@now", DateTimeHelper.IsoSecond(DateTime.Now)));
         }
 
         public static DataTable Search(string fromDate, string toDate, string keyword, int limit)

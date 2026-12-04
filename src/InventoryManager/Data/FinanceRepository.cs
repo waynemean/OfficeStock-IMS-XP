@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SQLite;
-using InventoryManager.Models;
+using InventoryManager.Models;using InventoryManager.Common;
+
 
 namespace InventoryManager.Data
 {
@@ -35,7 +36,7 @@ namespace InventoryManager.Data
                 "VALUES(@t,@p,@a,@aid,@ref,@r,@now)",
                 DbHelper.P("@t", type), DbHelper.P("@p", partyId), DbHelper.P("@a", amount),
                 DbHelper.P("@aid", aid), DbHelper.P("@ref", refNo), DbHelper.P("@r", remark ?? ""),
-                DbHelper.P("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")));
+                DbHelper.P("@now", DateTimeHelper.IsoSecond(DateTime.Now)));
         }
 
         /// <summary>应付账款：采购入库金额合计减去已付款金额。</summary>
@@ -58,7 +59,7 @@ namespace InventoryManager.Data
         public static DataTable SupplierReconcile(int supplierId, string from, string to)
         {
             string fromDate = string.IsNullOrWhiteSpace(from) ? "2000-01-01" : from.Trim();
-            string toDate = string.IsNullOrWhiteSpace(to) ? DateTime.Now.ToString("yyyy-MM-dd") : to.Trim();
+            string toDate = string.IsNullOrWhiteSpace(to) ? DateTimeHelper.IsoDate(DateTime.Now) : to.Trim();
             string sql =
                 "SELECT t.CreatedAt AS 日期,'采购入库' AS 类型,t.ReferenceNo AS 单号," +
                 "p.Name AS 商品,t.Quantity AS 数量,t.Quantity*p.Cost AS 金额 " +

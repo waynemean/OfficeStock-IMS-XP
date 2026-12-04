@@ -136,7 +136,7 @@ namespace InventoryManager.Data
             try
             {
                 if (!File.Exists(AppSettings.DbPath)) return;
-                string name = string.Format("officestock_v{0}_to_v{1}_{2}.db", from, to, DateTime.Now.ToString("yyyyMMdd_HHmmss"));
+                string name = string.Format("officestock_v{0}_to_v{1}_{2}.db", from, to, DateTimeHelper.CompactSecond(DateTime.Now));
                 string dest = Path.Combine(AppSettings.BackupDir, name);
                 File.Copy(AppSettings.DbPath, dest, true);
                 AppLogger.Info("迁移前数据库已备份：" + dest);
@@ -160,7 +160,7 @@ namespace InventoryManager.Data
 
         private static string Now()
         {
-            return DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            return DateTimeHelper.IsoSecond(DateTime.Now);
         }
     }
 }

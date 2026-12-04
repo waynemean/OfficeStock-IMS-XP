@@ -66,7 +66,7 @@ namespace InventoryManager.UI
             txtRemark = new TextBox { Location = new Point(346, 54), Size = new Size(500, 28) };
             form.Controls.Add(txtRemark);
 
-            lblBalance = new Label { Text = "当前库存：--", Location = new Point(18, 98), Size = new Size(300, 26), ForeColor = UiHelper.Primary, Font = new Font("微软雅黑", 10, FontStyle.Bold) };
+            lblBalance = new Label { Text = "当前库存：--", Location = new Point(18, 98), Size = new Size(300, 26), ForeColor = UiHelper.Primary, Font = UiFont.Create( 10, FontStyle.Bold) };
             form.Controls.Add(lblBalance);
 
             Button btnPrint = new Button { Text = "打印", Location = new Point(626, 92), Size = new Size(120, 34) };
@@ -79,7 +79,7 @@ namespace InventoryManager.UI
             btnSubmit.Click += delegate { OnSubmit(); };
             form.Controls.Add(btnSubmit);
 
-            Label lblItems = new Label { Text = "本次领用明细", Dock = DockStyle.Top, Height = 28, Padding = new Padding(14, 6, 0, 0), Font = new Font("微软雅黑", 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
+            Label lblItems = new Label { Text = "本次领用明细", Dock = DockStyle.Top, Height = 28, Padding = new Padding(14, 6, 0, 0), Font = UiFont.Create( 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
             dgvItems = new DataGridView { Dock = DockStyle.Top, Height = 180 };
             UiHelper.StyleGrid(dgvItems);
             _itemTable = new DataTable();
@@ -100,7 +100,7 @@ namespace InventoryManager.UI
                 }
             };
 
-            Label lblHistory = new Label { Text = "历史领用单（双击查看明细）", Dock = DockStyle.Top, Height = 28, Padding = new Padding(14, 6, 0, 0), Font = new Font("微软雅黑", 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
+            Label lblHistory = new Label { Text = "历史领用单（双击查看明细）", Dock = DockStyle.Top, Height = 28, Padding = new Padding(14, 6, 0, 0), Font = UiFont.Create( 10, FontStyle.Bold), ForeColor = UiHelper.Primary };
             dgvHistory = new DataGridView { Dock = DockStyle.Fill };
             UiHelper.StyleGrid(dgvHistory);
             dgvHistory.DoubleClick += delegate { OnViewDetail(); };
@@ -256,7 +256,7 @@ namespace InventoryManager.UI
                 DepartmentName = cboDepartment.Text,
                 Receiver = SelectedReceiverName(),
                 Operator = AuthService.CurrentUserName,
-                CreatedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
+                CreatedAt = DateTimeHelper.IsoMinute(DateTime.Now),
                 Remark = txtRemark.Text
             };
             foreach (DataRow row in _itemTable.Rows)

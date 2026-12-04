@@ -209,7 +209,7 @@ namespace InventoryManager.Data
                     "VALUES('admin','管理员',@hash,@salt,1,1,@now)",
                     DbHelper.P("@hash", hash),
                     DbHelper.P("@salt", salt),
-                    DbHelper.P("@now", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")));
+                    DbHelper.P("@now", DateTimeHelper.IsoSecond(DateTime.Now)));
             }
         }
 

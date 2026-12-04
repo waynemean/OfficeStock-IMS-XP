@@ -40,7 +40,7 @@ namespace InventoryManager.Common
                 g.DrawLine(axisPen, left, bottom, right, bottom);
             }
 
-            using (Font labelFont = new Font("微软雅黑", 8))
+            using (Font labelFont = UiFont.Create( 8))
             using (Brush labelBrush = new SolidBrush(axis))
             {
                 for (int i = 0; i <= 4; i++)
@@ -68,12 +68,12 @@ namespace InventoryManager.Common
                 }
                 string label = data.Rows[i]["日期"].ToString();
                 if (label.Length >= 5) label = label.Substring(5);
-                using (Font labelFont = new Font("微软雅黑", 8))
+                using (Font labelFont = UiFont.Create( 8))
                 using (Brush labelBrush = new SolidBrush(axis))
                     g.DrawString(label, labelFont, labelBrush, x - 2, bottom + 6);
             }
 
-            using (Font legendFont = new Font("微软雅黑", 9, FontStyle.Bold))
+            using (Font legendFont = UiFont.Create( 9, FontStyle.Bold))
             using (Brush legendBrush = new SolidBrush(ThemeManager.Current.TextMain))
                 g.DrawString("■ " + (valueColumn == "领用数量" ? "领用数量" : "销售额"), legendFont, legendBrush, area.Left + 8, area.Top + 8);
         }

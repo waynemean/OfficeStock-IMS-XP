@@ -18,13 +18,28 @@ namespace InventoryManager.Common
             Write("INFO", message);
         }
 
+        public static string LogFilePath
+        {
+            get
+            {
+                try
+                {
+                    return Path.Combine(AppSettings.LogDir, "error.log");
+                }
+                catch
+                {
+                    return "logs\\error.log";
+                }
+            }
+        }
+
         private static void Write(string level, string message)
         {
             try
             {
-                string file = Path.Combine(AppSettings.LogDir, "error.log");
+                string file = LogFilePath;
                 StringBuilder sb = new StringBuilder();
-                sb.Append(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                sb.Append(DateTimeHelper.IsoSecond(DateTime.Now));
                 sb.Append(" [").Append(level).Append("] ");
                 sb.AppendLine(message);
                 lock (Sync)

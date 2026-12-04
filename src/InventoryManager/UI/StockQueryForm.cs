@@ -38,7 +38,7 @@ namespace InventoryManager.UI
 
             Label titleStock = new Label(); titleStock.Text = "当前库存";
             titleStock.Dock = DockStyle.Top; titleStock.Height = 28; titleStock.Padding = new Padding(14, 6, 0, 0);
-            titleStock.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            titleStock.Font = UiFont.Create( 10F, FontStyle.Bold);
             titleStock.ForeColor = UiHelper.Primary;
 
             dgvStock = new DataGridView();
@@ -49,7 +49,7 @@ namespace InventoryManager.UI
 
             Label titleFlow = new Label(); titleFlow.Text = "选中商品的出入库流水";
             titleFlow.Dock = DockStyle.Top; titleFlow.Height = 28; titleFlow.Padding = new Padding(14, 6, 0, 0);
-            titleFlow.Font = new Font("微软雅黑", 10F, FontStyle.Bold);
+            titleFlow.Font = UiFont.Create( 10F, FontStyle.Bold);
             titleFlow.ForeColor = UiHelper.Primary;
 
             dgvFlow = new DataGridView();

@@ -27,7 +27,7 @@ namespace InventoryManager.UI
         {
             Panel card = new Panel { Dock = DockStyle.Top, Height = 180, BackColor = UiHelper.Surface, Tag = "card", Padding = new Padding(20) };
             card.Controls.Add(new Label { Text = "界面皮肤", Location = new Point(20, 16), Size = new Size(200, 28),
-                Font = new Font("微软雅黑", 14, FontStyle.Bold), ForeColor = UiHelper.Primary });
+                Font = UiFont.Create( 14, FontStyle.Bold), ForeColor = UiHelper.Primary });
 
             cboTheme = new ComboBox { Location = new Point(20, 54), Size = new Size(240, 30), DropDownStyle = ComboBoxStyle.DropDownList, DisplayMember = "DisplayName" };
             foreach (ThemePalette theme in ThemeManager.AllThemes) cboTheme.Items.Add(theme);
@@ -51,7 +51,7 @@ namespace InventoryManager.UI
 
             Panel warning = new Panel { Dock = DockStyle.Top, Height = 140, BackColor = UiHelper.Surface, Tag = "card", Padding = new Padding(20) };
             warning.Controls.Add(new Label { Text = "库存预警", Location = new Point(20, 12), Size = new Size(260, 28),
-                Font = new Font("微软雅黑", 14, FontStyle.Bold), ForeColor = UiHelper.Primary });
+                Font = UiFont.Create( 14, FontStyle.Bold), ForeColor = UiHelper.Primary });
             warning.Controls.Add(new Label { Text = "全局预警阈值", Location = new Point(20, 50), Size = new Size(110, 26), ForeColor = UiHelper.TextMain });
             numGlobalWarning = new NumericUpDown
             {
@@ -73,7 +73,7 @@ namespace InventoryManager.UI
 
             Panel backup = new Panel { Dock = DockStyle.Top, Height = 250, BackColor = UiHelper.Surface, Tag = "card", Padding = new Padding(20) };
             backup.Controls.Add(new Label { Text = "数据备份与恢复", Location = new Point(20, 12), Size = new Size(260, 28),
-                Font = new Font("微软雅黑", 14, FontStyle.Bold), ForeColor = UiHelper.Primary });
+                Font = UiFont.Create( 14, FontStyle.Bold), ForeColor = UiHelper.Primary });
             Button btnBackup = new Button { Text = "一键备份", Location = new Point(20, 48), Size = new Size(120, 34) };
             UiHelper.StyleButton(btnBackup, true);
             btnBackup.Click += delegate
@@ -123,8 +123,8 @@ namespace InventoryManager.UI
 
             Panel info = new Panel { Dock = DockStyle.Fill, BackColor = UiHelper.Background, Padding = new Padding(20) };
             lblVersion = new Label { Text = "版本：" + AppVersion.Display + "    数据库目标版本：v" + AppVersion.DatabaseTargetVersion,
-                Location = new Point(20, 8), Size = new Size(700, 30), ForeColor = UiHelper.TextMain, Font = new Font("微软雅黑", 11, FontStyle.Bold) };
-            lblPaths = new Label { Location = new Point(20, 42), Size = new Size(700, 200), ForeColor = UiHelper.TextMain, Font = new Font("微软雅黑", 10) };
+                Location = new Point(20, 8), Size = new Size(700, 30), ForeColor = UiHelper.TextMain, Font = UiFont.Create( 11, FontStyle.Bold) };
+            lblPaths = new Label { Location = new Point(20, 42), Size = new Size(700, 200), ForeColor = UiHelper.TextMain, Font = UiFont.Create( 10) };
             lblPaths.Text =
                 "程序目录：" + AppSettings.AppDir + "\r\n" +
                 "数据库：" + AppSettings.DbPath + "\r\n" +

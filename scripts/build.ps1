@@ -69,7 +69,8 @@ Copy-Item (Join-Path $src 'App.config') (Join-Path $outDir ($exeName + '.exe.con
 # 发布包不得包含用户数据、配置、日志和导出文件，避免覆盖安装后丢失数据
 foreach ($name in @('officestock.db', 'config', 'logs', 'exports', 'backups')) {
     $path = Join-Path $outDir $name
-    if (Test-Path $path) { Remove-Item -LiteralPath $path -Recurse -Force }
+    if ([IO.Directory]::Exists($path)) { [IO.Directory]::Delete($path, $true) }
+    elseif ([IO.File]::Exists($path)) { [IO.File]::Delete($path) }
 }
 
 $zip = Join-Path $root ('dist\' + $zipName)
