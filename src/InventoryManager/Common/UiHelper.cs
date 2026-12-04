@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
@@ -148,6 +149,20 @@ namespace InventoryManager.Common
             if (ex == null) return "发生未知错误。";
             return "[" + ex.GetType().Name + "] " + ex.Message
                 + "\r\n\r\n详细信息已写入日志：" + AppLogger.LogFilePath;
+        }
+
+        public static bool EnsurePrinterAvailable()
+        {
+            try
+            {
+                if (PrinterSettings.InstalledPrinters.Count > 0) return true;
+            }
+            catch (Exception ex)
+            {
+                AppLogger.Error(ex);
+            }
+            ShowError("系统未安装打印机，无法打开打印预览。\r\n请先到「控制面板 → 打印机和传真」添加任意打印机（含虚拟打印机）后重试。");
+            return false;
         }
 
         public static bool Confirm(string message)

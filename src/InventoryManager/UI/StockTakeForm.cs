@@ -127,6 +127,8 @@ namespace InventoryManager.UI
                 return;
             }
 
+            if (!UiHelper.EnsurePrinterAvailable()) return;
+
             StockTakePrintDocument document = new StockTakePrintDocument(data);
             using (PrintPreviewDialog preview = new PrintPreviewDialog())
             {
