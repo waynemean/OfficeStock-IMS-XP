@@ -23,6 +23,7 @@ namespace InventoryManager.UI
         private Label lblBalance;
         private DataGridView dgvHistory;
         private DataTable _itemTable;
+        private string _draftOutNo;
 
         public IssueOutForm()
         {
@@ -35,6 +36,13 @@ namespace InventoryManager.UI
             LoadDepartments();
             LoadReceivers();
             LoadHistory();
+            RefreshDraftOutNo();
+        }
+
+        private void RefreshDraftOutNo()
+        {
+            try { _draftOutNo = IssueOutRepository.NextOutNo(); }
+            catch { _draftOutNo = ""; }
         }
 
         private void BuildUi()
@@ -218,10 +226,11 @@ namespace InventoryManager.UI
             {
                 int receiverId = SelectedReceiverId();
                 string receiverName = SelectedReceiverName();
-                IssueOutService.Create(deptId, items, receiverId, receiverName, txtRemark.Text);
+                IssueOutService.Create(deptId, items, receiverId, receiverName, txtRemark.Text, _draftOutNo);
                 UiHelper.ShowInfo("领用单保存成功，库存已扣减。");
                 _itemTable.Rows.Clear();
                 txtRemark.Text = "";
+                RefreshDraftOutNo();
                 LoadProducts();
                 UpdateBalance();
                 LoadHistory();
@@ -255,6 +264,7 @@ namespace InventoryManager.UI
         {
             IssueOutPrintData data = new IssueOutPrintData
             {
+                OutNo = _draftOutNo,
                 DepartmentName = cboDepartment.Text,
                 Receiver = SelectedReceiverName(),
                 Operator = AuthService.CurrentUserName,

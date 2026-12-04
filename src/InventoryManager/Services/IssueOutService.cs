@@ -16,6 +16,11 @@ namespace InventoryManager.Services
 
         public static int Create(int departmentId, List<IssueOutItem> items, int receiverId, string receiver, string remark)
         {
+            return Create(departmentId, items, receiverId, receiver, remark, null);
+        }
+
+        public static int Create(int departmentId, List<IssueOutItem> items, int receiverId, string receiver, string remark, string outNo)
+        {
             if (departmentId <= 0) throw new InvalidOperationException("请选择领用部门。");
             Department dept = DepartmentRepository.Get(departmentId);
             if (dept == null || !dept.Enabled) throw new InvalidOperationException("所选部门不存在或已停用。");
@@ -35,7 +40,7 @@ namespace InventoryManager.Services
             foreach (IssueOutItem item in items) total += item.Quantity;
             IssueOut doc = new IssueOut
             {
-                OutNo = IssueOutRepository.NextOutNo(),
+                OutNo = string.IsNullOrWhiteSpace(outNo) ? IssueOutRepository.NextOutNo() : outNo.Trim(),
                 DepartmentId = departmentId,
                 TotalQuantity = total,
                 Receiver = (receiver ?? "").Trim(),

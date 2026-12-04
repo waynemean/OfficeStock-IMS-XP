@@ -108,7 +108,7 @@ namespace InventoryManager.UI
             {
                 Draw(g, "部门领用明细单", titleFont, ink, left, y, width, 38, StringAlignment.Center);
                 y += 40;
-                Draw(g, "领用单号：" + (string.IsNullOrEmpty(_data.OutNo) ? "________________（保存后生成）" : _data.OutNo),
+                Draw(g, "领用单号：" + (string.IsNullOrEmpty(_data.OutNo) ? "________________（预生成失败，保存后生成）" : _data.OutNo),
                     bodyFont, ink, left, y, width, 22, StringAlignment.Near);
                 y += 24;
                 Draw(g, "领用部门：" + Value(_data.DepartmentName) + "        操作人：" + Value(_data.Operator),
